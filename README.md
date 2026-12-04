@@ -1,177 +1,90 @@
-# PySql - MySQL Desktop Client
+<div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![MySQL](https://img.shields.io/badge/MySQL-Compatible-orange.svg)](https://www.mysql.com/)
+# 🐬 PySql
 
-A lightweight, user-friendly MySQL desktop client built with Python and Tkinter. Perfect for developers, database administrators, and students who need a simple yet powerful tool to interact with MySQL databases.
+**A MySQL desktop client built with Python and Tkinter**
 
-## 🌟 Features
+![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Tkinter](https://img.shields.io/badge/GUI-Tkinter-blue?style=for-the-badge)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-### Core Functionality
-- **🔌 Easy Database Connection** - Quick connection dialog with saved defaults
-- **✍️ SQL Query Editor** - Multi-line text editor with F5 quick execution
-- **📊 Dynamic Results Display** - Treeview widget that adapts to any query output
-- **📝 Query History** - Sidebar panel tracking all executed queries with timestamps
-- **📤 CSV Export** - Export query results to CSV format with one click
+</div>
 
-### Quick Templates
-Speed up your workflow with pre-built SQL templates:
-- **SELECT** - Query template for retrieving data
-- **INSERT** - Template for adding new records
-- **UPDATE** - Template for modifying existing data
-- **DELETE** - Template for removing records
+PySql is a desktop application for connecting to a MySQL database, running SQL queries and viewing the results in a table. I built it while learning DBMS and SQL.
 
-### User Experience
-- Clean, intuitive interface
-- Real-time status updates
-- Comprehensive error handling
-- Resizable windows and panels
-- Keyboard shortcuts (F5 to execute)
+## ✨ Features
 
-## 📋 Requirements
+- 🔌 **Database connection:** login window for host, username, password and database, with the password masked
+- ✍️ **Query editor:** multi-line editor, run with the **▶ Execute** button or `F5`
+- 🧩 **Query templates:** insert a starting `SELECT`, `INSERT`, `UPDATE` or `DELETE` statement
+- 📊 **Results table:** columns are created from the query result, with scrollbars and a row and column count
+- 🕘 **Query history:** timestamped list for the current session; click an entry to load it again
+- 📤 **CSV export:** save the displayed results to a file
+- ⚠️ **Error messages:** MySQL errors appear in a dialog box, and query errors also appear in the status bar
 
-- Python 3.7 or higher
-- MySQL Server (local or remote)
-- Required Python packages:
-  - `tkinter` (usually included with Python)
-  - `mysql-connector-python`
+## ⚙️ How a Query Runs
 
-## 🚀 Installation
+```mermaid
+flowchart LR
+    A[Write SQL] --> B[Execute]
+    B --> C{Returns rows?}
+    C -- Yes --> D[Show results table]
+    C -- No --> E[Commit and show affected rows]
+    B -- MySQL error --> F[Show error message]
+```
 
-### 1. Clone the Repository
+Changes are committed as soon as a statement runs, without a confirmation prompt.
+
+## 🎯 Concepts Used
+
+| Concept | In this project |
+|---------|-----------------|
+| **Database connectivity** | Connection and cursor from `mysql-connector-python` |
+| **SQL execution** | Running statements, fetching rows, reading column names and committing changes |
+| **Object-oriented programming** | The application is organised in the `PySqlClient` class |
+| **GUI and event handling** | Tkinter widgets, menus, button callbacks and key bindings |
+| **File handling** | Writing results with the `csv` module |
+| **Exception handling** | Catching connection, query and export errors |
+
+## 🚀 Getting Started
+
+### Requirements
+- Python 3 with Tkinter
+- A running MySQL server and an account on it
+- `mysql-connector-python`
+
+### Run
+
 ```bash
 git clone https://github.com/mehta-aryan/PySql.git
 cd PySql
-```
-
-### 2. Install Dependencies
-```bash
 pip install mysql-connector-python
-```
-
-### 3. Ensure MySQL is Running
-Make sure your MySQL server is running and you have valid credentials.
-
-### 4. Run the Application
-```bash
 python pysql_client.py
 ```
 
 ## 💻 Usage
 
-### Connecting to Database
-1. Launch the application
-2. Enter your MySQL connection details:
-   - **Host**: Usually `localhost` or `127.0.0.1`
-   - **Username**: Your MySQL username (default: `root`)
-   - **Password**: Your MySQL password
-   - **Database**: Name of the database to connect to
-3. Click **Connect**
+1. Enter the connection details and click **Connect**. Host and username are filled in as `localhost` and `root`.
+2. Type a query, or insert a template and edit it.
+3. Press `F5` in the editor or click **▶ Execute**.
+4. To save the results, click **Export to CSV** and choose a file name.
 
-### Writing Queries
-1. Use the SQL Query Editor in the main window
-2. Type your SQL query manually, or
-3. Click a template button (SELECT, INSERT, UPDATE, DELETE) to insert a starter template
-4. Modify the template with your specific table names and values
-
-### Executing Queries
-- Click the **▶ Execute** button, or Press **F5** on your keyboard
-
-### Viewing Results
-- SELECT queries display results in the table below
-- INSERT/UPDATE/DELETE queries show the number of affected rows in the status bar
-
-### Using Query History
-- View all executed queries in the left sidebar
-- Click any history entry to reload it into the editor
-- Use **Clear History** button to reset the history
-
-### Exporting Results
-1. Execute a SELECT query to get results
-2. Click **Export to CSV** button
-3. Choose a location and filename
-4. Results are saved in CSV format
+The **File**, **Edit** and **Help** menus provide export and exit, clearing the query or results, and information about the application.
 
 ## 📁 Project Structure
 
 ```
 PySql/
-│
-├── pysql.py           # Main application file
-├── README.md          # This file
-├── LICENSE            # License file
-└── screenshot.png     # Application screenshot (optional)
+├── pysql_client.py    # Application code
+├── README.md
+└── LICENSE
 ```
-
-## 🎯 Use Cases
-
-- **Database Development**: Test queries and view results quickly
-- **Learning SQL**: Practice SQL commands with instant feedback
-- **Data Analysis**: Extract and export data for analysis
-- **Database Administration**: Perform quick maintenance tasks
-- **Prototyping**: Test database schema and query logic
-
-## ⌨️ Keyboard Shortcuts
-
-| Shortcut | Action |
-|----------|--------|
-| `F5` | Execute current query |
-
-## 🛠️ Configuration
-
-### Default Connection Settings
-The application comes with these defaults (can be changed in the connection dialog):
-- Host: `localhost`
-- Username: `root`
-- Password: (empty)
-- Database: (must be specified)
-
-## ⚠️ Error Handling
-
-PySql handles various errors gracefully:
-- **Connection Errors**: Displayed in a dialog box with details
-- **SQL Syntax Errors**: Shown in status bar and error dialog
-- **Export Errors**: Notified with specific error messages
-
-The application will never crash unexpectedly - all errors are caught and displayed to the user.
-
-## 🤝 Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-### Ideas for Contributions
-- Add syntax highlighting in the query editor
-- Implement query auto-completion
-- Add support for other databases (PostgreSQL, SQLite)
-- Create a dark theme
-- Implement query bookmarks/favorites
 
 ## 📝 License
 
-This project is licensed under the MIT License.
+This project is licensed under the [MIT License](LICENSE).
 
 ## 👨‍💻 Author
 
-**Aryan**
-- GitHub: [@mehta-aryan](https://github.com/mehta-aryan)
-
-## 🙏 Acknowledgments
-
-- Built with Python's Tkinter for the GUI
-- MySQL Connector for database connectivity
-- Inspired by the need for a simple, lightweight SQL client
-
----
-
-**Note**: Make sure to create a MySQL database before connecting. You can use MySQL Workbench or command line to create a test database.
-
----
-
-⭐ **If you find this project useful, please consider giving it a star!** ⭐
+**Aryan Mehta** · [@mehta-aryan](https://github.com/mehta-aryan)
